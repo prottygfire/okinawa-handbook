@@ -1,7 +1,7 @@
 // 網頁外殼離線快取。試算表與天氣請求不經手（由程式存在 localStorage）。
-const CACHE = 'okinawa-shell-v2';
+const CACHE = 'okinawa-shell-v3';
 const SHELL = ['./', './index.html', './style.css', './app.js', './config.js', './data.js', './views.js',
-  './map.js', './weather.js', './manifest.json', './icon.svg', './tests/fixtures.js'];
+  './map.js', './weather.js', './print.html', './print.css', './print.js', './print-view.js', './manifest.json', './icon.svg', './tests/fixtures.js'];
 const LIBS = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
 self.addEventListener('install', e => {

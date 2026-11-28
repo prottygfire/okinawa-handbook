@@ -1,0 +1,40 @@
+@page { size: A4 portrait; margin: 14mm 12mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #ddd; color: #000; font: 10.5pt/1.55 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-wrap: anywhere; }
+.bar { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 16px; background: #fff; border-bottom: 1px solid #999; }
+.bar button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid #000; border-radius: 6px; background: #fff; cursor: pointer; }
+.bar button:disabled { opacity: .4; }
+.page { background: #fff; width: min(210mm, 100%); margin: 12px auto; padding: 14mm 12mm; }
+h1 { font-size: 24pt; }
+h2 { font-size: 13pt; margin: 14px 0 6px; border-bottom: 1.5pt solid #000; break-after: avoid; }
+h2.title { font-size: 17pt; margin-top: 0; }
+h3 { font-size: 11pt; margin: 8px 0 2px; break-after: avoid; }
+.range { font-size: 13pt; margin: 4px 0 8px; }
+.count, .muted, .stamp, small { color: #444; font-size: 9pt; }
+.stamp { margin-top: 14px; text-align: right; }
+.highlight { margin: 4px 0; padding: 4px 8px; border-left: 3pt solid #000; }
+table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.5pt; }
+th, td { border: .5pt solid #777; padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: #eee; white-space: nowrap; }
+thead { display: table-header-group; }
+tr, li, .group { break-inside: avoid; }
+.plan th:nth-child(1) { width: 15%; }
+.plan th:nth-child(2) { width: 23%; }
+.tag { display: inline-block; margin-top: 2px; padding: 0 4px; border: .5pt solid #000; border-radius: 3px; font-size: 8pt; }
+ul { padding-left: 16px; }
+.checks, .urls { list-style: none; padding-left: 0; }
+.columns { columns: 2; column-gap: 16px; }
+.urls { font-size: 8pt; columns: 2; column-gap: 16px; }
+.bookings td:nth-child(1), .bookings td:nth-child(2), .bookings td:nth-child(6) { white-space: nowrap; }
+.urls li { margin-bottom: 2px; line-height: 1.35; }
+.appendix { font-size: 9.5pt; line-height: 1.4; }
+.appendix h2 { margin-top: 8px; }
+.appendix h3 { margin-top: 5px; }
+.appendix table { font-size: 9pt; margin-top: 3px; }
+
+@media print {
+  body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar { display: none; }
+  .page { width: auto; margin: 0; padding: 0; break-after: page; }
+  .page:last-child { break-after: auto; }
+}

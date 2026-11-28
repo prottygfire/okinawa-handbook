@@ -117,3 +117,5 @@ details p { font-size: .92rem; }
 .pin { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #d4623a;
   color: #fff; border: 2px solid #fff; font-size: .8rem; font-weight: 700; }
 .leaflet-popup-content { color: #1f1d1b; }
+
+.print-link { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
