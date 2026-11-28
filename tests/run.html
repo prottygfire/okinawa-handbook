@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>running</title>
+<pre id="out"></pre>
+<script type="module">
+  import { run } from './harness.js';
+  run(['./data.test.js', './load.test.js', './views.test.js', './extras.test.js'], document.getElementById('out'));
+</script>

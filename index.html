@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>沖繩隨身手冊</title>
+  <meta name="theme-color" content="#d4623a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <strong>沖繩 5 日</strong>
+    <span id="range" class="muted"></span>
+    <button type="button" id="reload" aria-label="重新整理資料" title="重新整理資料">↻</button>
+    <button type="button" id="theme" aria-label="切換深淺色" title="切換深淺色">☾</button>
+  </header>
+  <nav class="tabs">
+    <a href="#itinerary"><span aria-hidden="true">🗓</span>行程</a>
+    <a href="#bookings"><span aria-hidden="true">🎫</span>訂位</a>
+    <a href="#live"><span aria-hidden="true">⛅</span>即時</a>
+    <a href="#notes"><span aria-hidden="true">⚠️</span>注意事項</a>
+    <a href="#packing"><span aria-hidden="true">🧳</span>打包</a>
+  </nav>
+  <div id="status" class="status" role="status"></div>
+  <main id="view"></main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "沖繩隨身手冊",
+  "short_name": "沖繩手冊",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf8",
+  "theme_color": "#d4623a",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
