@@ -1,13 +1,15 @@
 // 網頁外殼離線快取。試算表與天氣請求不經手（由程式存在 localStorage）。
-const CACHE = 'okinawa-shell-v3';
+const CACHE = 'okinawa-shell-v4';
 const SHELL = ['./', './index.html', './style.css', './app.js', './config.js', './data.js', './views.js',
-  './map.js', './weather.js', './print.html', './print.css', './print.js', './print-view.js', './manifest.json', './icon.svg', './tests/fixtures.js'];
+  './map.js', './weather.js', './print.html', './print.css', './print.js', './print-view.js', './manifest.json', './icon.svg', './tests/fixtures.js', './photos.js'];
+const PHOTOS = ['./img/cover.jpg', './img/day1.jpg', './img/day2.jpg', './img/day3.jpg', './img/day4.jpg', './img/day5.jpg'];
 const LIBS = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL);
+    await cache.addAll(PHOTOS).catch(() => {}); // 照片抓不到不影響文字內容
     await cache.addAll(LIBS).catch(() => {}); // 地圖抓不到不影響其他功能
     await self.skipWaiting();
   })());
@@ -48,6 +50,7 @@ async function cacheFirst(request) {
 self.addEventListener('fetch', e => {
   const { request } = e;
   if (request.method !== 'GET') return;
-  if (LIBS.includes(request.url)) e.respondWith(cacheFirst(request));
+  // 照片不會改，直接用快取，訊號差時不用等
+  if (LIBS.includes(request.url) || request.url.startsWith(new URL('./img/', location).href)) e.respondWith(cacheFirst(request));
   else if (new URL(request.url).origin === location.origin) e.respondWith(networkFirst(request));
 });

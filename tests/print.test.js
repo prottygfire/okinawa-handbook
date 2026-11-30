@@ -9,7 +9,7 @@ const EVIL = '<img src=x onerror=1>';
 test('print: one section per day with all item details', () => {
   const html = renderPrint(model({ days: [
     day({ items: [item({ place: '機場', transit: '搭單軌', remind: '先領行李' })] }), day({ date: '2026-12-24' })] }));
-  eq(html.match(/class="page day"/g).length, 2);
+  eq(html.match(/class="page day /g).length, 2);
   for (const text of ['機場', '搭單軌', '先領行李', '12/24']) ok(html.includes(text), text);
 });
 test('print: bookings, pending, checkbox list and link addresses', () => {
@@ -28,7 +28,7 @@ test('print: sheet text is escaped and bad links are not printed', () => {
     notes: [{ group: EVIL, text: EVIL }],
     links: [{ group: 'g', name: '壞', url: 'javascript:alert(1)', note: '' }],
   }));
-  ok(!html.includes('<img') && !html.includes('javascript:'), 'unsafe output');
+  ok(!html.includes('<img src=x') && !html.includes('javascript:'), 'unsafe output');
 });
 test('print: phone numbers collected once with their place', () => eq(
   phones(model({ days: [day({ items: [

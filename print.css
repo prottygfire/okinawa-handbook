@@ -1,36 +1,53 @@
 @page { size: A4 portrait; margin: 14mm 12mm; @bottom-center { content: counter(page) " / " counter(pages); font-size: 9pt; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #ddd; color: #000; font: 10.5pt/1.55 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-wrap: anywhere; }
+body { background: #ddd; color: #000; font: 12.5pt/1.55 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-wrap: anywhere; }
 .bar { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 16px; background: #fff; border-bottom: 1px solid #999; }
 .bar button { font: inherit; min-height: 44px; padding: 0 16px; border: 1px solid #000; border-radius: 6px; background: #fff; cursor: pointer; }
 .bar button:disabled { opacity: .4; }
 .page { background: #fff; width: min(210mm, 100%); margin: 12px auto; padding: 14mm 12mm; }
-h1 { font-size: 24pt; }
-h2 { font-size: 13pt; margin: 14px 0 6px; border-bottom: 1.5pt solid #000; break-after: avoid; }
-h2.title { font-size: 17pt; margin-top: 0; }
-h3 { font-size: 11pt; margin: 8px 0 2px; break-after: avoid; }
-.range { font-size: 13pt; margin: 4px 0 8px; }
-.count, .muted, .stamp, small { color: #444; font-size: 9pt; }
+h1 { font-size: 28pt; color: #0a6e96; }
+h2 { font-size: 15pt; margin: 14px 0 6px; color: var(--day, #0a6e96); border-bottom: 2pt solid var(--day, #0a6e96); break-after: avoid; }
+h2.title { font-size: 20pt; margin-top: 0; }
+h3 { font-size: 12.5pt; margin: 8px 0 2px; break-after: avoid; }
+.range { font-size: 15pt; margin: 4px 0 8px; }
+.count, .muted, .stamp, small { color: #444; font-size: 10pt; }
 .stamp { margin-top: 14px; text-align: right; }
-.highlight { margin: 4px 0; padding: 4px 8px; border-left: 3pt solid #000; }
-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 9.5pt; }
-th, td { border: .5pt solid #777; padding: 3px 6px; text-align: left; vertical-align: top; }
-th { background: #eee; white-space: nowrap; }
+.highlight { margin: 6px 0; padding: 5px 9px; border-left: 4pt solid #c2462b; background: #fcece7; }
+table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 11pt; }
+th, td { border: .5pt solid #9bb8c1; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: var(--day, #0a6e96); color: #fff; white-space: nowrap; }
+tbody tr:nth-child(even) { background: #f1f8fa; }
 thead { display: table-header-group; }
 tr, li, .group { break-inside: avoid; }
 .plan th:nth-child(1) { width: 15%; }
-.plan th:nth-child(2) { width: 23%; }
-.tag { display: inline-block; margin-top: 2px; padding: 0 4px; border: .5pt solid #000; border-radius: 3px; font-size: 8pt; }
+.plan th:nth-child(2) { width: 25%; }
+.plan td:nth-child(1) { color: var(--day); font-weight: 700; }
+.tag { display: inline-block; margin-top: 2px; padding: 0 5px; border: .75pt solid currentColor; border-radius: 8px; font-size: 9pt; white-space: nowrap; }
+.tag.done { color: #1f7040; background: #e5f2ea; }
+.tag.todo { color: #8a5a00; background: #fbf0d8; border-style: dashed; }
+.d1 { --day: #0a6e96; } .d2 { --day: #2e7448; } .d3 { --day: #00766a; } .d4 { --day: #b3362b; } .d5 { --day: #7a4fa3; }
+.hero img { display: block; width: 100%; height: 34mm; object-fit: cover; border-radius: 3mm; }
+.cover .hero img { height: 85mm; }
+figcaption { font-size: 7.5pt; color: #555; text-align: right; margin-bottom: 4px; }
 ul { padding-left: 16px; }
 .checks, .urls { list-style: none; padding-left: 0; }
 .columns { columns: 2; column-gap: 16px; }
-.urls { font-size: 8pt; columns: 2; column-gap: 16px; }
+.urls { font-size: 8.5pt; columns: 2; column-gap: 16px; }
 .bookings td:nth-child(1), .bookings td:nth-child(2), .bookings td:nth-child(6) { white-space: nowrap; }
 .urls li { margin-bottom: 2px; line-height: 1.35; }
-.appendix { font-size: 9.5pt; line-height: 1.4; }
+.credits { font-size: 8.5pt; line-height: 1.35; padding-left: 14px; }
+.credits a { color: inherit; }
+.appendix { font-size: 11pt; line-height: 1.4; }
 .appendix h2 { margin-top: 8px; }
 .appendix h3 { margin-top: 5px; }
-.appendix table { font-size: 9pt; margin-top: 3px; }
+.appendix table { font-size: 10.5pt; margin-top: 3px; }
+
+.plan { font-size: 10.5pt; line-height: 1.4; }
+.plan th, .plan td { padding: 3px 5px; }
+.day h2.title { margin-bottom: 4px; }
+.d4 .hero img { object-position: 50% 30%; }
+.d5 .hero img { object-position: 50% 62%; }
+.d1 .hero img { object-position: 50% 35%; }
 
 @media print {
   body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

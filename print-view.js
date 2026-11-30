@@ -1,6 +1,7 @@
 // model → 列印版 HTML。文字一律跳脫。
 import { safeUrl } from './data.js';
 import { esc } from './views.js';
+import { COVER, photoFor, dayClass, figure, creditList } from './photos.js';
 
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 const md = date => date ? `${date.slice(5).replace('-', '/')}` : '';
@@ -20,6 +21,9 @@ export function phones(model) {
   return out;
 }
 
+const badge = status => status
+  ? `<span class="tag ${status.startsWith('已') ? 'done' : 'todo'}">${esc(status)}</span>` : '';
+
 const table = (heads, rows, cls = '') => rows.length
   ? `<table class="${cls}"><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(cells =>
     `<tr>${cells.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
@@ -34,23 +38,25 @@ function grouped(list, render) {
 function cover(model) {
   const first = model.days[0]?.date, last = model.days[model.days.length - 1]?.date;
   const fixed = model.bookings.filter(b => b.type === '交通' || b.type === '住宿');
-  return `<section class="page">
+  return `<section class="page cover">
+    ${figure(COVER, 'hero')}
     <h1>沖繩隨身手冊</h1>
     <p class="range">${first ? `${first.slice(0, 4)}　${mdw(first)} – ${mdw(last)}` : ''}</p>
     <h2>行程概覽</h2>
     ${table(['日期', '行程', '住宿'], model.days.map(d => [mdw(d.date), esc(d.title), esc(d.hotel)]))}
     <h2>機票與住宿</h2>
-    ${table(['日期', '名稱', '時間／內容', '狀態'], fixed.map(b => [md(b.date), esc(b.name), esc(b.detail), esc(b.status)]))}
+    ${table(['日期', '名稱', '時間／內容', '狀態'], fixed.map(b => [md(b.date), esc(b.name), esc(b.detail), badge(b.status)]))}
   </section>`;
 }
 
 function dayPage(day, i, total) {
   const rows = day.items.map(it => [
     esc(it.time),
-    `<strong>${it.star ? '★ ' : ''}${esc(it.place)}</strong>${it.status ? `<span class="tag">${esc(it.status)}</span>` : ''}`,
+    `<strong>${it.star ? '★ ' : ''}${esc(it.place)}</strong>${badge(it.status)}`,
     `${it.transit ? `<p>${esc(it.transit)}</p>` : ''}${it.remind ? `<p><b>提醒</b> ${esc(it.remind)}</p>` : ''}`,
   ]);
-  return `<section class="page day">
+  return `<section class="page day ${dayClass(i)}">
+    ${figure(photoFor(day.date), 'hero')}
     <p class="count">第 ${i + 1} 天／共 ${total} 天　${mdw(day.date)}</p>
     <h2 class="title">${esc(day.title || `${md(day.date)} 行程`)}</h2>
     ${day.summary ? `<p>${esc(day.summary)}</p>` : ''}
@@ -64,9 +70,11 @@ function bookingPage(model) {
   return `<section class="page">
     <h2 class="title">訂位與票券</h2>
     ${table(['類別', '日期', '名稱', '時間／內容', '備註', '狀態'],
-    model.bookings.map(b => [esc(b.type), md(b.date), esc(b.name), esc(b.detail), esc(b.note), esc(b.status)]), 'bookings')}
+    model.bookings.map(b => [esc(b.type), md(b.date), esc(b.name), esc(b.detail), esc(b.note), badge(b.status)]), 'bookings')}
     <h2>尚未確認（${model.pending.length}）</h2>
     ${model.pending.length ? `<ul class="checks">${model.pending.map(i => `<li>☐ ${md(i.date)}　${esc(i.place)}（${esc(i.status)}）</li>`).join('')}</ul>` : '<p class="muted">都確認了。</p>'}
+    <h2>照片來源</h2>
+    ${creditList()}
   </section>`;
 }
 

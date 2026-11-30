@@ -18,3 +18,7 @@
 
 測試：`python -m http.server 8791`，開 `http://localhost:8791/tests/run.html`。
 試算表 ID 填在 `config.js`；留空時顯示示範資料。
+
+## 照片來源
+
+`img/` 裡的照片來自維基共享資源，各自適用原授權（不含在本專案其他內容中）。作者、授權與原始頁面列在 `photos.js`，手冊與列印版也會顯示。

@@ -1,5 +1,6 @@
 // model → HTML 字串。所有試算表文字都要經過 esc。
 import { safeUrl } from './data.js';
+import { COVER, photoFor, dayClass, figure, creditList } from './photos.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -15,7 +16,7 @@ export function mapsLink(item) {
 
 const empty = text => `<p class="empty">${esc(text)}</p>`;
 const heading = (en, zh, sub = '') =>
-  `<header class="page-head"><p class="eyebrow">${en}</p><h1>${zh}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
+  `${figure(COVER, 'banner')}<header class="page-head"><p class="eyebrow">${en}</p><h1>${zh}</h1>${sub ? `<p>${sub}</p>` : ''}</header>`;
 const badge = status => status
   ? `<span class="badge ${status.startsWith('已') ? 'done' : 'todo'}">${esc(status)}</span>` : '';
 
@@ -55,12 +56,13 @@ export function renderItinerary(model, dayIndex) {
   const day = model.days[dayIndex];
   if (!day) return empty('試算表「行程」分頁還沒有資料。');
   const strip = model.days.map((d, i) =>
-    `<button type="button" class="date${i === dayIndex ? ' on' : ''}" data-day="${i}"${i === dayIndex ? ' aria-current="date"' : ''}><b>${md(d.date)}</b><small>${week(d.date)}</small></button>`).join('');
+    `<button type="button" class="date ${dayClass(i)}${i === dayIndex ? ' on' : ''}" data-day="${i}"${i === dayIndex ? ' aria-current="date"' : ''}><b>${md(d.date)}</b><small>${week(d.date)}</small></button>`).join('');
   const facts = [['住宿', day.hotel], ['主題', day.theme]].filter(([, v]) => v)
     .map(([k, v]) => `<div><span class="label">${k}</span><p>${esc(v)}</p></div>`).join('');
   return `<nav class="dates">${strip}</nav>
-  <div class="day-grid">
+  <div class="day-grid ${dayClass(dayIndex)}">
     <div class="day-info">
+      ${figure(photoFor(day.date), 'hero')}
       <p class="count">第 ${dayIndex + 1} 天／共 ${model.days.length} 天　${md(day.date)}（${week(day.date)}）</p>
       <h1>${esc(day.title || `${md(day.date)} 行程`)}</h1>
       ${day.summary ? `<p class="summary">${esc(day.summary)}</p>` : ''}
@@ -103,7 +105,8 @@ export function renderNotes(model) {
   const pending = model.pending.length ? `<section class="block"><h2>行程中尚未確認（${model.pending.length}）</h2><ul class="rows">${model.pending.map(i =>
     `<li><div class="row-title"><span class="when">${md(i.date)}</span><strong>${esc(i.place)}</strong>${badge(i.status)}</div></li>`).join('')}</ul></section>` : '';
   const offline = `<section class="block"><h2>沒網路時怎麼看</h2><p>在手機瀏覽器選「加到主畫面」，出發前一天連網開一次。只用瀏覽器分頁的話，iPhone 超過幾天沒開可能會清掉離線內容。</p></section>`;
-  return heading('NOTES', '注意事項') + (notes + pending || empty('目前沒有注意事項。')) + offline;
+  const credits = `<section class="block"><h2>照片來源</h2>${creditList()}</section>`;
+  return heading('NOTES', '注意事項') + (notes + pending || empty('目前沒有注意事項。')) + offline + credits;
 }
 
 export function renderPacking(model, checked) {

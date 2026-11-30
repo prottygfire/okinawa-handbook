@@ -15,7 +15,7 @@ test('sheet text is escaped everywhere', () => {
     links: [{ group: EVIL, name: EVIL, url: 'https://a.jp', note: EVIL }],
   });
   const html = [renderItinerary(m, 0), renderBookings(m), renderLive(m, null), renderNotes(m), renderPacking(m, new Set())].join('');
-  ok(!html.includes('<img'), 'unescaped markup');
+  ok(!html.includes('<img src=x'), 'unescaped markup');
 });
 test('bad link not rendered as anchor', () => {
   const html = renderLive(model({ links: [{ group: 'g', name: '壞', url: 'javascript:alert(1)', note: '' }] }), null);
