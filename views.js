@@ -5,6 +5,14 @@ import { COVER, photoFor, dayClass, figure, creditList } from './photos.js';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// 提醒／交通文字：先跳脫，再把 http(s) 網址變成連結。網址在跳脫後才比對，所以引號與 < > 進不了 href。
+const URL_RE = /https?:\/\/[^\s<>"'）)、，。]+/g;
+const stop = u => u.replace(/&(quot|#39|lt|gt);.*$/, '');
+export const rich = s => esc(s).replace(URL_RE, m => {
+  const url = stop(m);
+  return `<a class="src" href="${url}" target="_blank" rel="noopener">來源網站 ↗</a>${m.slice(url.length)}`;
+});
+
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 const md = date => date.slice(5).replace('-', '/');
 const week = date => WEEK[new Date(`${date}T00:00:00Z`).getUTCDay()];
@@ -46,8 +54,8 @@ function timelineItem(item) {
     <div class="body">
       <h3>${item.star ? '<span class="star">★</span> ' : ''}${esc(item.place)}</h3>
       <div class="meta">${badge(item.status)}<a class="nav-link" href="${esc(mapsLink(item))}" target="_blank" rel="noopener">地圖導航 ↗</a></div>
-      ${item.remind ? `<p class="remind"><span>提醒</span>${esc(item.remind)}</p>` : ''}
-      ${item.transit ? `<details><summary>交通方式</summary><p>${esc(item.transit)}</p></details>` : ''}
+      ${item.remind ? `<p class="remind"><span>提醒</span>${rich(item.remind)}</p>` : ''}
+      ${item.transit ? `<details><summary>交通方式</summary><p>${rich(item.transit)}</p></details>` : ''}
     </div>
   </li>`;
 }

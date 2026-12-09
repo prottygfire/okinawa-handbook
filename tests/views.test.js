@@ -43,3 +43,13 @@ test('mapsLink precedence', () => {
   const q = i => decodeURIComponent(mapsLink(i).split('query=')[1]);
   eq([q(item({ mapQuery: 'Q', lat: 1, lon: 2 })), q(item({ lat: 1, lon: 2 })), q(item())], ['Q', '1,2', 'A']);
 });
+test('urls in reminder and transit become safe links', () => {
+  const html = renderItinerary(model({ days: [day({ items: [item({
+    remind: '時刻表 https://www.kotsu-okinawa.org/time/50_54_83/down1.html 請查', transit: 'x https://a.jp/?a=1&b=2。' })] })] }), 0);
+  ok(html.includes('<a class="src" href="https://www.kotsu-okinawa.org/time/50_54_83/down1.html" target="_blank" rel="noopener">'), 'remind link');
+  ok(html.includes('href="https://a.jp/?a=1&amp;b=2"'), 'amp escaped, 。 not in url');
+});
+test('urls cannot smuggle markup', () => {
+  const html = renderItinerary(model({ days: [day({ items: [item({ remind: 'https://a.jp/"onmouseover="x <b>' })] })] }), 0);
+  ok(!html.includes('onmouseover="x') && html.includes('&lt;b&gt;') && html.includes('href="https://a.jp/"'), 'unsafe');
+});

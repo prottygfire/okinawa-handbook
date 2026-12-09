@@ -87,6 +87,7 @@ figcaption { font-size: .65rem; color: var(--muted); text-align: right; line-hei
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; color: var(--accent); text-decoration: none; }
 .remind { font-size: .9rem; }
+.src { display: inline-block; min-height: 32px; color: var(--sea); font-weight: 700; }
 .remind span { color: var(--accent); font-weight: 700; font-size: .8rem; margin-right: 8px; }
 summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .9rem; }
 summary::after { content: "＋"; margin-left: 8px; }

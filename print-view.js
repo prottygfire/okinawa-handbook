@@ -1,6 +1,9 @@
 // model → 列印版 HTML。文字一律跳脫。
 import { safeUrl } from './data.js';
 import { esc } from './views.js';
+
+// 紙本不能點，網址改成「來源：」加去掉 https:// 的位址
+const plain = s => esc(s).replace(/https?:\/\/([^\s<>"'）)、，。]+)/g, '來源：$1');
 import { COVER, photoFor, dayClass, figure, creditList } from './photos.js';
 
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
@@ -53,7 +56,7 @@ function dayPage(day, i, total) {
   const rows = day.items.map(it => [
     esc(it.time),
     `<strong>${it.star ? '★ ' : ''}${esc(it.place)}</strong>${badge(it.status)}`,
-    `${it.transit ? `<p>${esc(it.transit)}</p>` : ''}${it.remind ? `<p><b>提醒</b> ${esc(it.remind)}</p>` : ''}`,
+    `${it.transit ? `<p>${plain(it.transit)}</p>` : ''}${it.remind ? `<p><b>提醒</b> ${plain(it.remind)}</p>` : ''}`,
   ]);
   return `<section class="page day ${dayClass(i)}">
     ${figure(photoFor(day.date), 'hero')}

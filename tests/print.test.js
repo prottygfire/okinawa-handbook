@@ -36,3 +36,7 @@ test('print: phone numbers collected once with their place', () => eq(
     item({ place: '煙火', remind: '協會 098-926-4455。再打 098-926-4455' }),
     item({ place: '日期', remind: '依 2026/10/19 起版本，13:30→14:26' })] })] })),
   [{ name: '壽司', phone: '098-866-8177' }, { name: '煙火', phone: '098-926-4455' }]));
+test('print: urls in reminder are shown as source text, not markup', () => {
+  const html = renderPrint(model({ days: [day({ items: [item({ remind: '時刻 https://www.kotsu-okinawa.org/time/a.html 請查' })] })] }));
+  ok(html.includes('來源：www.kotsu-okinawa.org/time/a.html') && !html.includes('href="https://www.kotsu'), 'print source');
+});

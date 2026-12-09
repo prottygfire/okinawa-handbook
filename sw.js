@@ -1,5 +1,5 @@
 // 網頁外殼離線快取。試算表與天氣請求不經手（由程式存在 localStorage）。
-const CACHE = 'okinawa-shell-v4';
+const CACHE = 'okinawa-shell-v5';
 const SHELL = ['./', './index.html', './style.css', './app.js', './config.js', './data.js', './views.js',
   './map.js', './weather.js', './print.html', './print.css', './print.js', './print-view.js', './manifest.json', './icon.svg', './tests/fixtures.js', './photos.js'];
 const PHOTOS = ['./img/cover.jpg', './img/day1.jpg', './img/day2.jpg', './img/day3.jpg', './img/day4.jpg', './img/day5.jpg'];
