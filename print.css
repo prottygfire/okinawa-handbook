@@ -26,7 +26,7 @@ tr, li, .group { break-inside: avoid; }
 .tag.done { color: #1f7040; background: #e5f2ea; }
 .tag.todo { color: #8a5a00; background: #fbf0d8; border-style: dashed; }
 .d1 { --day: #0a6e96; } .d2 { --day: #2e7448; } .d3 { --day: #00766a; } .d4 { --day: #b3362b; } .d5 { --day: #7a4fa3; }
-.hero img { display: block; width: 100%; height: 34mm; object-fit: cover; border-radius: 3mm; }
+.hero img { display: block; width: 100%; height: 26mm; object-fit: cover; border-radius: 3mm; }
 .cover .hero img { height: 85mm; }
 figcaption { font-size: 7.5pt; color: #555; text-align: right; margin-bottom: 4px; }
 ul { padding-left: 16px; }
