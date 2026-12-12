@@ -9,9 +9,10 @@ const DATES = ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-
 
 test('photos: cover and every trip day have a file, author, licence and source', async () => {
   eq(Object.keys(DAY_PHOTOS), DATES);
-  eq(ALL_PHOTOS.length, 7);
+  eq(ALL_PHOTOS.length, 6);
   for (const p of ALL_PHOTOS) {
-    ok(p.src && p.alt && p.author && p.license && p.source.startsWith('https://commons.wikimedia.org/'), p.src);
+    ok(p.src && p.alt && p.author && p.license, p.src);
+    ok(p.own || p.source.startsWith('https://commons.wikimedia.org/'), `source ${p.src}`);
     ok((await fetch(`../${p.src}`)).ok, `missing ${p.src}`);
   }
 });
@@ -28,7 +29,7 @@ test('photos: web day view shows that day photo and colour', () => {
 test('photos: cover banner on other pages, credits on notes page', () => {
   ok(renderBookings(model()).includes(COVER.src), 'banner');
   const html = renderNotes(model());
-  for (const p of ALL_PHOTOS) ok(html.includes(p.author) && html.includes(p.source), p.author);
+  for (const p of ALL_PHOTOS) ok(html.includes(p.author) && (!p.source || html.includes(p.source)), p.author);
 });
 test('photos: print has cover, day photos and credits', () => {
   const html = renderPrint(model({ days: DATES.map(d => day(d)) }));
@@ -41,11 +42,9 @@ test('photos: offline cache lists every photo', async () => {
   for (const p of ALL_PHOTOS) ok(sw.includes(`./${p.src}`), p.src);
   ok(sw.includes('./photos.js'), 'photos.js');
 });
-test('photos: 12/26 shows the castle gate and American Village together, other days one photo', () => {
-  eq(photosFor('2026-12-26').map(p => p.src), ['img/day4.jpg', 'img/day4b.jpg']);
-  eq(photosFor('2026-12-24').length, 1);
-  eq(photosFor('2027-01-01'), []);
-  const html = renderItinerary(model({ days: DATES.map(d => day(d)) }), 3);
-  ok(html.includes('img/day4.jpg') && html.includes('img/day4b.jpg'), 'both photos on the day page');
-  ok(renderPrint(model({ days: DATES.map(d => day(d)) })).includes('img/day4b.jpg'), 'print too');
+test('photos: 12/26 uses only the user-provided American Village photo, credited as such', () => {
+  eq(photosFor('2026-12-26').map(p => p.src), ['img/day4.jpg']);
+  const html = renderNotes(model());
+  ok(html.includes('使用者提供') && !html.includes('Renate Hano') && !html.includes('Abasaa'), 'credits');
+  ok(!renderItinerary(model({ days: DATES.map(d => day(d)) }), 3).includes('day4b'), 'no second photo');
 });

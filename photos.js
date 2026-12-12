@@ -14,21 +14,15 @@ export const DAY_PHOTOS = {
     'Gyokusendo_Cave_-_panoramio.jpg'),
   '2026-12-25': photo('day3', '12/25', '慶良間阿嘉島的珊瑚礁', 'keiyac', 'CC BY-SA 2.0', 'licenses/by-sa/2.0',
     'Coral_reef_life_near_Akajima_12.jpg'),
-  '2026-12-26': photo('day4', '12/26', '首里城守禮門', 'Renate Hano', 'CC BY-SA 4.0', 'licenses/by-sa/4.0',
-    'Shurei-mon_2023.jpg'),
+  // 使用者自己提供的照片，來源未註明
+  '2026-12-26': { src: 'img/day4.jpg', label: '12/26', alt: '北谷美浜美國村', author: '使用者提供', license: '來源未註明', own: true },
   '2026-12-27': photo('day5', '12/27', '北谷美浜美國村', 'Suikotei', 'CC BY-SA 4.0', 'licenses/by-sa/4.0',
     'Mihama_Town_Resort_American_Village_20160720.jpg'),
 };
 
-// 同一天想多放的照片
-export const EXTRA_PHOTOS = {
-  '2026-12-26': [photo('day4b', '12/26', '美浜美國村的摩天輪', 'Abasaa', 'Public domain', 'publicdomain/mark/1.0',
-    'Mihama_Town_Resort_American_Village_7.JPG')],
-};
-
-export const ALL_PHOTOS = [COVER, ...Object.values(DAY_PHOTOS), ...Object.values(EXTRA_PHOTOS).flat()];
+export const ALL_PHOTOS = [COVER, ...Object.values(DAY_PHOTOS)];
 export const photoFor = date => DAY_PHOTOS[date] || null;
-export const photosFor = date => [DAY_PHOTOS[date], ...(EXTRA_PHOTOS[date] || [])].filter(Boolean);
+export const photosFor = date => [DAY_PHOTOS[date]].filter(Boolean);
 export const dayClass = index => `d${(index % 5) + 1}`;
 
 export const figure = (p, cls) => p
@@ -38,5 +32,8 @@ export const figure = (p, cls) => p
 export const figures = (list, cls) => list.length
   ? `<div class="heros n${list.length}">${list.map(p => figure(p, cls)).join('')}</div>` : '';
 
-export const creditList = () => `<p class="muted">照片來自維基共享資源，版面上經裁切。</p><ul class="credits">${ALL_PHOTOS.map(p =>
-  `<li>${p.label}：<a href="${p.source}" target="_blank" rel="noopener">${p.alt}</a>，${p.author}，<a href="${p.licenseUrl}" target="_blank" rel="noopener">${p.license}</a></li>`).join('')}</ul>`;
+export const creditList = () => `<p class="muted">照片除標示「使用者提供」外，皆來自維基共享資源，版面上經裁切。</p><ul class="credits">${ALL_PHOTOS.map(p => {
+  const what = p.source ? `<a href="${p.source}" target="_blank" rel="noopener">${p.alt}</a>` : p.alt;
+  const lic = p.licenseUrl ? `<a href="${p.licenseUrl}" target="_blank" rel="noopener">${p.license}</a>` : p.license;
+  return `<li>${p.label}：${what}，${p.author}，${lic}</li>`;
+}).join('')}</ul>`;
