@@ -1,6 +1,6 @@
 // model → HTML 字串。所有試算表文字都要經過 esc。
 import { safeUrl } from './data.js';
-import { COVER, photoFor, dayClass, figure, creditList } from './photos.js';
+import { COVER, photosFor, dayClass, figure, figures, creditList } from './photos.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -70,7 +70,7 @@ export function renderItinerary(model, dayIndex) {
   return `<nav class="dates">${strip}</nav>
   <div class="day-grid ${dayClass(dayIndex)}">
     <div class="day-info">
-      ${figure(photoFor(day.date), 'hero')}
+      ${figures(photosFor(day.date), 'hero')}
       <p class="count">第 ${dayIndex + 1} 天／共 ${model.days.length} 天　${md(day.date)}（${week(day.date)}）</p>
       <h1>${esc(day.title || `${md(day.date)} 行程`)}</h1>
       ${day.summary ? `<p class="summary">${esc(day.summary)}</p>` : ''}

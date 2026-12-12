@@ -141,3 +141,7 @@ details p { font-size: .92rem; }
 .top strong { font-size: .95rem; }
 .top .muted { font-size: .75rem; }
 @media (min-width: 420px) { .top { gap: 10px; padding: 0 16px; } }
+.heros { display: grid; gap: 8px; margin-bottom: 12px; }
+.heros.n2 { grid-template-columns: 1fr 1fr; }
+.heros .hero { margin: 0; }
+.heros.n2 figcaption { font-size: .6rem; }

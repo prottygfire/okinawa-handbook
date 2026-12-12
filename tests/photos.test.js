@@ -1,5 +1,5 @@
 import { test, eq, ok } from './harness.js';
-import { COVER, DAY_PHOTOS, ALL_PHOTOS, photoFor, dayClass, creditList } from '../photos.js';
+import { COVER, DAY_PHOTOS, ALL_PHOTOS, photoFor, photosFor, dayClass, creditList } from '../photos.js';
 import { renderItinerary, renderNotes, renderBookings } from '../views.js';
 import { renderPrint } from '../print-view.js';
 
@@ -9,7 +9,7 @@ const DATES = ['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-
 
 test('photos: cover and every trip day have a file, author, licence and source', async () => {
   eq(Object.keys(DAY_PHOTOS), DATES);
-  eq(ALL_PHOTOS.length, 6);
+  eq(ALL_PHOTOS.length, 7);
   for (const p of ALL_PHOTOS) {
     ok(p.src && p.alt && p.author && p.license && p.source.startsWith('https://commons.wikimedia.org/'), p.src);
     ok((await fetch(`../${p.src}`)).ok, `missing ${p.src}`);
@@ -40,4 +40,12 @@ test('photos: offline cache lists every photo', async () => {
   const sw = await (await fetch('../sw.js', { cache: 'no-store' })).text();
   for (const p of ALL_PHOTOS) ok(sw.includes(`./${p.src}`), p.src);
   ok(sw.includes('./photos.js'), 'photos.js');
+});
+test('photos: 12/26 shows the castle gate and American Village together, other days one photo', () => {
+  eq(photosFor('2026-12-26').map(p => p.src), ['img/day4.jpg', 'img/day4b.jpg']);
+  eq(photosFor('2026-12-24').length, 1);
+  eq(photosFor('2027-01-01'), []);
+  const html = renderItinerary(model({ days: DATES.map(d => day(d)) }), 3);
+  ok(html.includes('img/day4.jpg') && html.includes('img/day4b.jpg'), 'both photos on the day page');
+  ok(renderPrint(model({ days: DATES.map(d => day(d)) })).includes('img/day4b.jpg'), 'print too');
 });

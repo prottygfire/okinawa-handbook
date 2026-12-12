@@ -49,6 +49,10 @@ ul { padding-left: 16px; }
 .d5 .hero img { object-position: 50% 62%; }
 .d1 .hero img { object-position: 50% 35%; }
 
+.heros { display: grid; gap: 3mm; }
+.heros.n2 { grid-template-columns: 1fr 1fr; }
+.heros .hero { margin: 0; }
+
 @media print {
   body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .bar { display: none; }

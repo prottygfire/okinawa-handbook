@@ -4,7 +4,7 @@ import { esc } from './views.js';
 
 // 紙本不能點，網址改成「來源：」加去掉 https:// 的位址
 const plain = s => esc(s).replace(/https?:\/\/([^\s<>"'）)、，。]+)/g, '來源：$1');
-import { COVER, photoFor, dayClass, figure, creditList } from './photos.js';
+import { COVER, photosFor, dayClass, figure, figures, creditList } from './photos.js';
 
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 const md = date => date ? `${date.slice(5).replace('-', '/')}` : '';
@@ -59,7 +59,7 @@ function dayPage(day, i, total) {
     `${it.transit ? `<p>${plain(it.transit)}</p>` : ''}${it.remind ? `<p><b>提醒</b> ${plain(it.remind)}</p>` : ''}`,
   ]);
   return `<section class="page day ${dayClass(i)}">
-    ${figure(photoFor(day.date), 'hero')}
+    ${figures(photosFor(day.date), 'hero')}
     <p class="count">第 ${i + 1} 天／共 ${total} 天　${mdw(day.date)}</p>
     <h2 class="title">${esc(day.title || `${md(day.date)} 行程`)}</h2>
     ${day.summary ? `<p>${esc(day.summary)}</p>` : ''}
